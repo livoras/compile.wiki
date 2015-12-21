@@ -39,6 +39,8 @@ TODO
 
 ### 4. LL(1) Conflicts
 
+If a grammar has no conflicts, it's a LL(1) grammar.
+
 Conflicts types: FIRST/FIRST conflict and FIRST/FOLLOW conflict.
 
 NOTE: Only production has more than one alternatives may have conflicts. Production with only one alternative has no conflicts:
