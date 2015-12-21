@@ -38,3 +38,36 @@ TODO
 ### 2. Find out FOLLOW set of every production of S
 
 ### 3. Construct parse table
+
+### 4. LL(1) Conflicts
+
+Conflicts types: FIRST/FIRST conflict and FIRST/FOLLOW conflict.
+
+NOTE: Only production has more than one derivations may have conflicts. Production with only one derivation has no conflicts:
+
+```
+S -> abA
+```
+
+#### 4.1 FIRST/FIRST Conflict
+
+FIRST sets of different derivations of the same production have common symbol(s). Example:
+
+```
+S -> A|b
+  -> a
+```
+
+FIRST set of `S -> A|b` is `{a, b}`; FIRST set of `S -> a` is `{a}`. Two FIRST sets of the same production has a common non-terminal symbol `a`, as a result, the cell of `S` row and `a` Column of parse table has more than one derivation. Conflict happened.
+
+#### 4.2 FIRST/FOLLOW Conflict
+
+If a production has a `ε` derivation, and this production's FOLLOW set and its FIRST set have common symbol(s). Example:
+
+```
+S -> Aab
+A -> abc
+   | ε
+```
+
+A's FIRST set is `{a, ε}`, FOLLOW set is `{a}`. When `A -> ε`, the next symbol to predict this derivation is `a`, as the same as the derivation `A -> abc`. So, conflict happened.
