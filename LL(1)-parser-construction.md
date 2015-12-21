@@ -54,10 +54,10 @@ FIRST sets of different derivations of the same production have common symbol(s)
 ```
 S -> Ab
    | ac
-A -> ad
+A -> ad|ε
 ```
 
-FIRST set of `S -> A|b` is `{a, b}`; FIRST set of `S -> a` is `{a}`. Two FIRST sets of the same production has a common non-terminal symbol `a`, as a result, the cell of `S` row and `a` Column of parse table has more than one derivation. Conflict happened.
+FIRST set of `S -> Ab` is `{a, b}`; FIRST set of `S -> ac` is `{a}`. Two FIRST sets of the same production has a common non-terminal symbol `a`, as a result, the cell of `S` row and `a` Column of parse table has more than one derivation. Conflict happened.
 
 #### 4.2 FIRST/FOLLOW Conflict
 
