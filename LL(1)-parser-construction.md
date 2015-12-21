@@ -1,6 +1,7 @@
 ## Main flow of creating LL(1) Grammar
 
-Excellent Online Resource: https://www.youtube.com/watch?v=R1ZlWEZWMKk
+Excellent online video: https://www.youtube.com/watch?v=R1ZlWEZWMKk
+Wikipedia: https://en.wikipedia.org/wiki/LL_parser
 
 * Define a grammar G
 * Eliminate left-recursion G
