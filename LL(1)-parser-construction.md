@@ -1,8 +1,5 @@
 ## Main flow of creating LL(1) Grammar
 
-Excellent online video: https://www.youtube.com/watch?v=R1ZlWEZWMKk
-Wikipedia: https://en.wikipedia.org/wiki/LL_parser
-
 * Define a grammar G
 * Eliminate left-recursion G
 * Find out the FIRST(G) and FOLLOW(G) of G
@@ -72,3 +69,8 @@ A -> abc
 ```
 
 A's FIRST set is `{a, ε}`, FOLLOW set is `{a}`. When `A -> ε`, the next symbol to predict this derivation is `a`, as the same as the derivation `A -> abc`. So, conflict happened.
+
+## References
+
+* Excellent online video: https://www.youtube.com/watch?v=R1ZlWEZWMKk
+* Wikipedia: https://en.wikipedia.org/wiki/LL_parser
