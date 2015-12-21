@@ -18,14 +18,14 @@ Example grammar G:
 S -> Sα1|Sα2|...Sαn|....|β1|β2|...|βn
 ```
 
-And `Sα1...Sαn` are productions that start with `S` and `β1...βn` are not. This kind of left-recursions can be rewritten by:
+`αn` and `βn` could be terminal or non-terminal symbols. `Sα1...Sαn` are productions that start with `S` and `β1...βn` are not. This kind of left-recursions can be rewritten by:
 
 ```
 S -> β1S'|β2S'|....βn|S'
 S'-> α1S'|...αnS'
 ```
 
-This transform can be explained: `S` is actually started with `β1...βn`, so just use its starting points to represent it; and `S` can become `Sα1...α1...α1` for recursion, so `αn` is a repeated, so this can be represented by `S'->anS'`.
+This transform can be explained: `S` actually starts with `β1...βn`, so just use its starting points to represent it; and `S` can become `Sα1...α1...α1` for recursion, so `αn` is a repeated, so this can be represented by `S'->anS'`.
 
 ### 2. Non-direct left-recursion
 
