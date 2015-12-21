@@ -52,8 +52,9 @@ S -> abA
 FIRST sets of different derivations of the same production have common symbol(s). Example:
 
 ```
-S -> A|b
-  -> a
+S -> Ab
+   | ac
+A -> ad
 ```
 
 FIRST set of `S -> A|b` is `{a, b}`; FIRST set of `S -> a` is `{a}`. Two FIRST sets of the same production has a common non-terminal symbol `a`, as a result, the cell of `S` row and `a` Column of parse table has more than one derivation. Conflict happened.
