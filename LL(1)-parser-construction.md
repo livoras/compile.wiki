@@ -20,7 +20,7 @@ S -> Sα1|Sα2|...Sαn|....|β1|β2|...|βn
 
 ```
 S -> β1S'|β2S'|....βn|S'
-S'-> α1S'|...αnS'
+S'-> α1S'|...αnS'|ε (notice this ε)
 ```
 
 This transform can be explained: `S` actually starts with `β1...βn`, so just use its starting points to represent it; and `S` can become `Sα1...α1...α1` for recursion, so `αn` is a repeated, so this can be represented by `S'->anS'`.
