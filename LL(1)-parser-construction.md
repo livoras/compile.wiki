@@ -18,7 +18,7 @@ Example grammar G:
 S -> Sα1|Sα2|...Sαn|....|β1|β2|...|βn
 ```
 
-`αn` and `βn` could be terminal or non-terminal symbols. `Sα1...Sαn` are productions that start with `S` and `β1...βn` are not. This kind of left-recursions can be rewritten by:
+`αn` and `βn` could be terminal or non-terminal symbols. `Sα1...Sαn` are productions that start with `S` but `β1...βn` do not. This kind of left-recursions can be rewritten by:
 
 ```
 S -> β1S'|β2S'|....βn|S'
