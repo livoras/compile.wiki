@@ -31,6 +31,16 @@ TODO
 
 ## Construction of parse table
 
+Explanasion of FIRST & FOLLOW：
+
+```
+A -> 'final string of derivation of this production' 'string of next production'
+      ^^^^^                                           ^^^^
+      |-> Here is terminal of FIRST                   |-> Here is terminal of FOLLOW
+```
+
+FIRST is a set containing all starting terminals of derivation results of this production. And FOLLOW is a set that contains all starting terminals of derivations results of following production.
+
 ### 1. Find out FIRST set of every production of S
 
 ### 2. Find out FOLLOW set of every production of S
