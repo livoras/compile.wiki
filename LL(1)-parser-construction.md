@@ -42,8 +42,24 @@ A -> 'final string of derivation of this production' 'string of next production'
 FIRST is a set containing all starting terminals of derivation results of this production. And FOLLOW is a set that contains all starting terminals of derivations results of following production.
 
 ### 1. Find out FIRST set of every production of S
+If you want o find out FIRST(A), you just need to focus on A production. And find out all non-terminal symbols it starts with.
+
+```
+S -> abc
+   | Bcd
+   | C
+B -> e|ε
+C -> d
+```
+
+First(S) is {a} + {e, c} + {d} = {a, e, e, d}.
+
+{a}, for `S -> abc` alternative, `a` is always the starting point;
+{e, c}, for S -> Bcd, starts of B is a part of start of S, so {e} comes in. But B can be ε; in this circumstance, S -> cd, so {c} comes in;
+{c}, because S -> C, C -> d.
 
 ### 2. Find out FOLLOW set of every production of S
+
 
 ### 3. Construct parse table
 
