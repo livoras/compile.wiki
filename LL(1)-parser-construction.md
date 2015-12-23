@@ -55,11 +55,33 @@ C -> d
 First(S) is {a} + {e, c} + {d} = {a, e, e, d}.
 
 {a}, for `S -> abc` alternative, `a` is always the starting point;
-{e, c}, for S -> Bcd, starts of B is a part of start of S, so {e} comes in. But B can be ε; in this circumstance, S -> cd, so {c} comes in;
+
+{e, c}, for S -> Bcd, start of B is a part of start of S, so {e} comes in. But B can be ε; in this circumstance, S -> cd, so {c} comes in;
+
 {c}, because S -> C, C -> d.
 
 ### 2. Find out FOLLOW set of every production of S
+1. If you want to find out FOLLOW(S), you have to look at productions except S. FOLLOW(S) if FIRST of the production directly follow S. For example:
 
+```
+S -> AB
+A -> a
+B -> c
+```
+
+In `S -> AB`, A is followed by B, FIRST of B is a part of FOLLOW of A. So FOLLOW(A) = FIRST(B) = {c}
+
+2. If production A is followed by no production in a production S, which means A is placed in the final position in current alternative of S. FOLLOW(S) is a part of FOLLOW(A). For example:
+
+```
+S -> A
+A -> a
+B -> Ac
+```
+
+S -> A, A is in the final position, so FOLLOW(S) is a part of FOLLOW(A). FOLLOW(S) always has {$}, so FOLLOW(A) has {$}. And in B -> Ac, A is follow by c, so A has {c}. Final set of FOLLOW(A) is {c, $}.
+
+3. 
 
 ### 3. Construct parse table
 
