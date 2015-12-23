@@ -61,7 +61,7 @@ First(S) is {a} + {e, c} + {d} = {a, e, e, d}.
 {c}, because `S -> C`, `C -> d`.
 
 ### 2. Find out FOLLOW set of every production of S
-1. If you want to find out FOLLOW(S), you have to look at productions except S. FOLLOW(S) if FIRST of the production directly follow S. For example:
+1) If you want to find out FOLLOW(S), you have to look at productions except S. FOLLOW(S) if FIRST of the production directly follow S. For example:
 
 ```
 S -> AB
@@ -71,7 +71,7 @@ B -> c
 
 In `S -> AB`, A is followed by B, FIRST of B is a part of FOLLOW of A. So FOLLOW(A) = FIRST(B) = {c}
 
-2. If production A is followed by no production in a production S, which means A is placed in the final position in current alternative of S. FOLLOW(S) is a part of FOLLOW(A). For example:
+2) If production A is followed by no production in a production S, which means A is placed in the final position in current alternative of S. FOLLOW(S) is a part of FOLLOW(A). For example:
 
 ```
 S -> A
@@ -81,7 +81,7 @@ B -> Ac
 
 `S -> A`, A is in the final position, so FOLLOW(S) is a part of FOLLOW(A). FOLLOW(S) always has {$}, so FOLLOW(A) has {$}. And in `B -> Ac`, A is followed by c, so A has {c}. The final set of FOLLOW(A) is {c, $}.
 
-3. If the following production of A can be empty, the FOLLOW(A) has FOLLOW set of the production A shown in. For example:
+3) If the following production of A can be empty, the FOLLOW(A) has FOLLOW set of the production A shown in. For example:
 
 ```
 S -> AB
