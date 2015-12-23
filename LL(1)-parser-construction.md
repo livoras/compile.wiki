@@ -56,9 +56,9 @@ First(S) is {a} + {e, c} + {d} = {a, e, e, d}.
 
 {a}, for `S -> abc` alternative, `a` is always the starting point;
 
-{e, c}, for S -> Bcd, start of B is a part of start of S, so {e} comes in. But B can be ε; in this circumstance, S -> cd, so {c} comes in;
+{e, c}, for `S -> Bcd`, start of B is a part of start of S, so {e} comes in. But B can be ε; in this circumstance, S -> cd, so {c} comes in;
 
-{c}, because S -> C, C -> d.
+{c}, because `S -> C`, `C -> d`.
 
 ### 2. Find out FOLLOW set of every production of S
 1. If you want to find out FOLLOW(S), you have to look at productions except S. FOLLOW(S) if FIRST of the production directly follow S. For example:
@@ -79,11 +79,19 @@ A -> a
 B -> Ac
 ```
 
-S -> A, A is in the final position, so FOLLOW(S) is a part of FOLLOW(A). FOLLOW(S) always has {$}, so FOLLOW(A) has {$}. And in B -> Ac, A is follow by c, so A has {c}. Final set of FOLLOW(A) is {c, $}.
+`S -> A`, A is in the final position, so FOLLOW(S) is a part of FOLLOW(A). FOLLOW(S) always has {$}, so FOLLOW(A) has {$}. And in `B -> Ac`, A is followed by c, so A has {c}. The final set of FOLLOW(A) is {c, $}.
 
-3. 
+3. If the following production of A can be empty, the FOLLOW(A) has FOLLOW set of the production A shown in. For example:
+
+```
+S -> AB
+B -> b|ε
+```
+
+When `B -> b`, FOLLOW of A is {b}; When `B -> b`, it comes out that `S -> A`, A is in the final position, which is the same as case 2. So FOLLOW(A) has FOLLOW(S) which is {$}. The final FOLLOW of A is {$, b}.
 
 ### 3. Construct parse table
+TODO
 
 ### 4. LL(1) Conflicts
 
