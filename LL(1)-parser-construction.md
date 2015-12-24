@@ -129,6 +129,8 @@ A -> abc
 
 A's FIRST set is `{a, ε}`, FOLLOW set is `{a}`. When `A -> ε`, the next symbol to predict this alternative is `a`, as the same as the alternative `A -> abc`. So, conflict happened.
 
+## Recursive Descent Method with Predict Set (Pare Table)
+
 ## References
 
 * Excellent online video: https://www.youtube.com/watch?v=R1ZlWEZWMKk
